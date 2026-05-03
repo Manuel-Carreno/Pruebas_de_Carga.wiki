@@ -1,5 +1,3 @@
-# Tipos de Pruebas de Rendimiento
-
 ### Baseline
 Se lanzan 20 usuarios virtuales durante 5 minutos y se 
 observa cómo responde el sistema sin presión. Sirve como referencia para comparar 
