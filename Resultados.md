@@ -45,6 +45,16 @@ Resultados para el register_voter_k6
 Aunque no hay errores HTTP, el `register_failed` muestra que hay fallos del 100%, lo que se puede deber a la base de datos que persiste entre 
 ejecuciones y los IDs se repiten, por eso en vez de traer un VALID nos da un DUPLICATED
 
+
+## Algunas evidencias
+**baseline register_voter_k6**
+<img width="882" height="907" alt="image" src="https://github.com/user-attachments/assets/c65dedbe-1b46-46d9-bf75-c1e6830138d1" />
+
+**stress register_voter_k6**
+<img width="1020" height="930" alt="image" src="https://github.com/user-attachments/assets/5d1511a4-3648-49b0-b6d6-2ec14f420fa9" />
+
+
+
 ## Nota sobre el dataset original
 Los resultados de `results-csv-base` (5 personas) muestran latencias 
 irrealmente bajas porque la app retornaba DUPLICATED muy rápido sin 
