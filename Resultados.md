@@ -1,16 +1,16 @@
 ## Comparación de los 3 escenarios
 
 Resultados para el register_person_k6
-| Métrica | Baseline (20 VUs) | Load (200 VUs) | Stress (600 VUs) | SLO |
-|---|---|---|---|---|---|
-| p95 latencia | 3.1 ms | 33.2 ms | 40.8 ms | ≤ 300 ms 
-| p90 latencia | 2.4 ms | 19.4 ms | 32.2 ms | — |
-| Latencia máxima | 406 ms | 8.936 ms | 4.857 ms | — |
-| Throughput | 11.048 req/s | 8.175 req/s | 11.324 req/s | ≥ 100 req/s |
-| http_req_failed | 0% | 0.026% | 0.10% | < 1% | 
-| register_failed | 2.7% | 4.5% | 2.0% | < 1% | 
-| Errores HTTP reales | 0 | 1.839 | 7.190 | — | 
-| Iteraciones totales | 3.3M | 6.9M | 6.8M | — |
+| Métrica               | Baseline (20 VUs) | Load (200 VUs) | Stress (600 VUs) | SLO        |
+|-----------------------|------------------|----------------|------------------|------------|
+| p95 latencia          | 3.1 ms           | 33.2 ms        | 40.8 ms          | ≤ 300 ms   |
+| p90 latencia          | 2.4 ms           | 19.4 ms        | 32.2 ms          | —          |
+| Latencia máxima       | 406 ms           | 8.936 ms       | 4.857 ms         | —          |
+| Throughput            | 11.048 req/s     | 8.175 req/s    | 11.324 req/s     | ≥ 100 req/s|
+| http_req_failed       | 0%               | 0.026%         | 0.10%            | < 1%       |
+| register_failed       | 2.7%             | 4.5%           | 2.0%             | < 1%       |
+| Errores HTTP reales   | 0                | 1.839          | 7.190            | —          |
+| Iteraciones totales   | 3.3M             | 6.9M           | 6.8M             | —          |
 
 ## Análisis por escenario
 
