@@ -1,5 +1,3 @@
-# Ejecución
-
 ## Prerequisitos
 - Java 
 - Maven 
