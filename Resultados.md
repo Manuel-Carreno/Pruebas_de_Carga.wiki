@@ -53,7 +53,7 @@ ejecuciones y los IDs se repiten, por eso en vez de traer un VALID nos da un DUP
 **stress register_voter_k6**
 <img width="1020" height="930" alt="image" src="https://github.com/user-attachments/assets/5d1511a4-3648-49b0-b6d6-2ec14f420fa9" />
 
-
+Las demas evidencias de rendimiento podran ser encontradas en los .json de cada una de las pruebas.
 
 ## Nota sobre el dataset original
 Los resultados de `results-csv-base` (5 personas) muestran latencias 
