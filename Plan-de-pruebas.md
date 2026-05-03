@@ -1,5 +1,3 @@
-# Plan de Pruebas
-
 ## SLA vs SLO
 Los SLOs son los objetivos internos que el equipo se propone cumplir. 
 Los SLAs son los compromisos formales con el cliente. En este taller 
