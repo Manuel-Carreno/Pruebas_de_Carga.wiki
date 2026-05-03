@@ -32,9 +32,8 @@ La latencia p95 subió apenas 7ms respecto al load (de 33ms a 40ms).
 Los errores HTTP subieron a 7.190 (0.10%), aún dentro del SLO de 1%.
 
 
-
-Resultados para el register_person_k6
 ## Métricas de rendimiento
+Resultados para el register_voter_k6
 
 | Métrica          | Baseline (50 VUs) | Load (200 VUs) | Stress (600 VUs) |
 |------------------|------------------|----------------|------------------|
@@ -44,8 +43,7 @@ Resultados para el register_person_k6
 | Throughput       | ~15.8k req/s     | ~11k req/s     | ~16.3k req/s     |
 
 Aunque no hay errores HTTP, el `register_failed` muestra que hay fallos del 100%, lo que se puede deber a la base de datos que persiste entre 
-ejecuciones y los IDs se repiten, por eso en vez de traer un VALID nos da un DUPLICATED.
-
+ejecuciones y los IDs se repiten, por eso en vez de traer un VALID nos da un DUPLICATED
 
 ## Nota sobre el dataset original
 Los resultados de `results-csv-base` (5 personas) muestran latencias 
