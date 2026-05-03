@@ -1,17 +1,16 @@
-# Resultados
-
 ## Comparación de los 3 escenarios
 
-| Métrica | Baseline (20 VUs) | Load (200 VUs) | Stress (600 VUs) | SLO | ¿Cumple? |
+Resultados para el register_person_k6
+| Métrica | Baseline (20 VUs) | Load (200 VUs) | Stress (600 VUs) | SLO |
 |---|---|---|---|---|---|
-| p95 latencia | 3.1 ms | 33.2 ms | 40.8 ms | ≤ 300 ms | ✅ |
-| p90 latencia | 2.4 ms | 19.4 ms | 32.2 ms | — | ✅ |
-| Latencia máxima | 406 ms | 8.936 ms | 4.857 ms | — | — |
-| Throughput | 11.048 req/s | 8.175 req/s | 11.324 req/s | ≥ 100 req/s | ✅ |
-| http_req_failed | 0% | 0.026% | 0.10% | < 1% | ✅ |
-| register_failed | 2.7% | 4.5% | 2.0% | < 1% | ❌ |
-| Errores HTTP reales | 0 | 1.839 | 7.190 | — | ⚠️ |
-| Iteraciones totales | 3.3M | 6.9M | 6.8M | — | — |
+| p95 latencia | 3.1 ms | 33.2 ms | 40.8 ms | ≤ 300 ms 
+| p90 latencia | 2.4 ms | 19.4 ms | 32.2 ms | — |
+| Latencia máxima | 406 ms | 8.936 ms | 4.857 ms | — |
+| Throughput | 11.048 req/s | 8.175 req/s | 11.324 req/s | ≥ 100 req/s |
+| http_req_failed | 0% | 0.026% | 0.10% | < 1% | 
+| register_failed | 2.7% | 4.5% | 2.0% | < 1% | 
+| Errores HTTP reales | 0 | 1.839 | 7.190 | — | 
+| Iteraciones totales | 3.3M | 6.9M | 6.8M | — |
 
 ## Análisis por escenario
 
@@ -31,6 +30,22 @@ más tiempo esperando respuesta (closed model).
 Sorprendentemente el sistema aguantó 600 VUs mejor de lo esperado. 
 La latencia p95 subió apenas 7ms respecto al load (de 33ms a 40ms). 
 Los errores HTTP subieron a 7.190 (0.10%), aún dentro del SLO de 1%.
+
+
+
+Resultados para el register_person_k6
+## Métricas de rendimiento
+
+| Métrica          | Baseline (50 VUs) | Load (200 VUs) | Stress (600 VUs) |
+|------------------|------------------|----------------|------------------|
+| p95 latencia     | 7.06 ms          | ~27 ms         | 27.08 ms         |
+| http_req_failed  | 0%               | 0%             | 0%               |
+| register_failed  | 100%             | 100%           | 100%             |
+| Throughput       | ~15.8k req/s     | ~11k req/s     | ~16.3k req/s     |
+
+Aunque no hay errores HTTP, el `register_failed` muestra que hay fallos del 100%, lo que se puede deber a la base de datos que persiste entre 
+ejecuciones y los IDs se repiten, por eso en vez de traer un VALID nos da un DUPLICATED.
+
 
 ## Nota sobre el dataset original
 Los resultados de `results-csv-base` (5 personas) muestran latencias 
