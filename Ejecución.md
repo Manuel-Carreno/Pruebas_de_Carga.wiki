@@ -50,8 +50,3 @@ k6 run perf/scripts/register_person_k6.js \
 Cada corrida genera dos archivos en `perf/results/`:
 - `baseline.json` / `load.json` / `stress.json` — datos crudos de k6 (pesados, no se suben a Git)
 - `summary-baseline.json` / `summary-load.json` / `summary-stress.json` — resumen con métricas (estos sí se versionan)
-
-## Pipeline CI
-El pipeline está definido en `perf/ci/github-actions.yml` y se activa 
-en pull requests a main/master. Instala k6 en Ubuntu y corre el escenario 
-baseline contra la URL configurada en el secret `PERF_BASE_URL`
